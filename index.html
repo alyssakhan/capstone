@@ -143,4 +143,505 @@
     </div>
   </div>
 
-  <!-- Main Browser Shell Container
+  <!-- Main Browser Shell Container -->
+  <div id="main-browser-shell" class="max-w-7xl mx-auto aero-window overflow-hidden transition-all duration-300 relative">
+
+    <!-- Decorative Floating Y2K Heart Sticker -->
+    <div class="hidden sm:flex items-center justify-center absolute -left-3 top-24 z-20 pointer-events-none select-none drop-shadow-md">
+      <svg width="54" height="50" viewBox="0 0 54 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M27 46C27 46 4 31.5 4 15.5C4 8.5 9.5 3 16.5 3C21 3 24.8 5.4 27 9C29.2 5.4 33 3 37.5 3C44.5 3 50 8.5 50 15.5C50 31.5 27 46 27 46Z" fill="#FF85C2" stroke="#FFFFFF" stroke-width="3"></path>
+        <path d="M27 42C27 42 8 29.5 8 15.5C8 10.5 11.8 7 16.5 7C20.2 7 23.5 9.1 25.5 12.2L27 14.5L28.5 12.2L30.5 9.1L33.8 7L37.5 7C42.2 7 46 10.5 46 15.5C46 29.5 27 42 27 42Z" fill="#FFB3D9" stroke="#FF4DA6" stroke-width="1.5" stroke-dasharray="2 2"></path>
+      </svg>
+    </div>
+
+    <!-- 1. TOP BROWSER WINDOW HEADER -->
+    <header class="y2k-titlebar-pink px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- URL Bar -->
+      <div class="flex items-center gap-2 flex-1 min-w-[210px] bg-white/95 rounded-full px-3 py-1 border border-pink-300 shadow-inner">
+        <span class="text-pink-500 text-xs">🔒</span>
+        <span class="font-mono-cyber text-xs text-slate-700 truncate">https://alyssakhan.github.io/capstone/</span>
+        <span class="ml-auto hidden md:inline-block font-mono-cyber text-[10px] bg-sky-100 text-sky-700 px-2 py-0.5 rounded-full border border-sky-200">
+          v2.026 CYBER-PINK
+        </span>
+      </div>
+
+      <!-- Live Digital Clock Pill -->
+      <div class="bg-gradient-to-r from-pink-100 via-white to-sky-100 border border-white rounded-full px-3 py-1 shadow-sm flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span id="live-clock" class="font-vt text-lg sm:text-xl text-slate-700 tracking-wider font-bold">02:17:23 PM</span>
+      </div>
+
+      <!-- Retro OS Window Controls -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleMinimizeBody()" title="Minimize / Restore Workspace" class="w-7 h-7 rounded-md bg-white/90 hover:bg-sky-100 border border-pink-300 font-pixel text-xs text-slate-700 flex items-center justify-center shadow-sm cursor-pointer">_</button>
+        <button onclick="toggleMaximizeWidth()" title="Expand / Standard Width" class="w-7 h-7 rounded-md bg-white/90 hover:bg-sky-100 border border-pink-300 font-pixel text-xs text-slate-700 flex items-center justify-center shadow-sm cursor-pointer">□</button>
+        <button onclick="closeWindowPrompt()" title="Close Window" class="w-7 h-7 rounded-md bg-pink-100 hover:bg-rose-500 hover:text-white border border-pink-300 font-pixel text-xs text-rose-600 flex items-center justify-center shadow-sm cursor-pointer transition-colors">X</button>
+      </div>
+    </header>
+
+    <!-- Y2K Banner -->
+    <div id="browser-banner" class="relative bg-gradient-to-r from-pink-200 via-sky-100 to-pink-200 border-b-2 border-white">
+      <div class="px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/40">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400 to-sky-400 p-0.5 shadow-md flex-shrink-0">
+            <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center font-vt text-2xl text-pink-500">
+              ★_★
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-pixel text-base sm:text-xl text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-fuchsia-500 to-sky-600 drop-shadow-sm">
+                CO-OP CAPSTONE Project
+              </h1>
+              <span class="font-mono-cyber text-[10px] bg-pink-500 text-white px-2 py-0.5 rounded-full shadow-sm">
+                SEMESTER PORTFOLIO
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+              Student: <span class="text-pink-600 font-bold">ALYSSA KHAN</span> Placement:
+              <span class="text-sky-600 font-bold">Ontario Tech Engineering Assistant</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN 3-COLUMN WORKSPACE -->
+    <div id="workspace-columns" class="p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- ===================== 1. LEFT SIDEBAR ===================== -->
+      <aside class="lg:col-span-3 space-y-4">
+        <!-- NAVI Directory Panel -->
+        <div class="aero-window overflow-hidden">
+          <div class="y2k-titlebar-cyber px-3 py-2 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-400 border border-white"></span>
+              <span class="font-pixel text-xs text-sky-700 tracking-widest">NAVI // DIRECTORY</span>
+            </div>
+            <span class="font-vt text-sm text-slate-400">04</span>
+          </div>
+          <nav class="p-2.5 space-y-1.5" aria-label="Main Capstone Sections">
+            <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn aero-btn w-full text-left px-3 py-2 rounded-xl font-pixel text-xs flex items-center justify-between cursor-pointer text-slate-700">
+              <span>Home / Overview</span>
+            </button>
+            <button onclick="switchTab('placement')" id="nav-placement" class="nav-btn aero-btn w-full text-left px-3 py-2 rounded-xl font-pixel text-xs flex items-center justify-between cursor-pointer text-slate-700">
+              <span>Placement & Role</span>
+            </button>
+            <button onclick="switchTab('skills')" id="nav-skills" class="nav-btn aero-btn w-full text-left px-3 py-2 rounded-xl font-pixel text-xs flex items-center justify-between cursor-pointer text-slate-700">
+              <span>Skills & Growth</span>
+            </button>
+            <button onclick="switchTab('worklog')" id="nav-worklog" class="nav-btn aero-btn w-full text-left px-3 py-2 rounded-xl font-pixel text-xs flex items-center justify-between cursor-pointer aero-btn-active">
+              <span>Work Log & Tasks</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Background Toggle -->
+        <div class="aero-window p-2.5 text-center">
+          <button onclick="toggleBackgroundMode()" id="bg-toggle-btn" class="aero-btn w-full py-2 px-3 rounded-full font-pixel text-[11px] text-sky-700 cursor-pointer">
+            BG: MOVING CYBER GRID
+          </button>
+          <p class="font-mono-cyber text-[10px] text-slate-400 mt-1">Click to switch background style</p>
+        </div>
+
+        <!-- MOOD & STATUS Widget -->
+        <div class="aero-window overflow-hidden">
+          <div class="y2k-titlebar-pink px-3 py-1.5 flex items-center justify-between">
+            <span class="font-pixel text-xs text-white">MOOD & STATUS</span>
+          </div>
+          <div class="p-3 space-y-2.5">
+            <div class="text-[11px] font-mono-cyber text-slate-500">Current Co-op Vibe (Click to cycle):</div>
+            <button onclick="cycleMood()" id="mood-pill" class="w-full py-1.5 px-3 rounded-full bg-gradient-to-r from-sky-100 via-white to-pink-100 border border-sky-300 shadow-inner font-pixel text-xs text-pink-600 hover:scale-[1.02] transition-transform cursor-pointer">
+              productive++
+            </button>
+            <div class="bg-white/80 rounded-xl p-2.5 border border-pink-200">
+              <div class="flex items-center justify-between text-[11px] font-bold text-sky-600 mb-1">
+                <span>@Alyssa</span>
+                <span class="text-[10px] text-slate-400">ONLINE</span>
+              </div>
+              <p id="mood-status-text" class="text-xs text-slate-600 leading-snug">
+                Wrapping up my semester deliverables and polishing my capstone presentation!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEMESTER MILESTONES (Locked in code) -->
+        <div class="aero-window overflow-hidden">
+          <div class="y2k-titlebar-cyber px-3 py-1.5 flex items-center justify-between">
+            <span class="font-pixel text-xs text-sky-800">SEMESTER MILESTONES</span>
+            <span class="font-vt text-base text-pink-500 font-bold">2026</span>
+          </div>
+          <div class="p-3 space-y-2 font-mono-cyber text-xs">
+            <div class="bg-white/90 p-2 rounded-lg border border-sky-200">
+              <strong class="text-pink-600">Sep 22:</strong> Finished all workplace training
+            </div>
+            <div class="bg-white/90 p-2 rounded-lg border border-sky-200">
+              <strong class="text-pink-600">Dec 1-3:</strong> Successfully instructed a workshop
+            </div>
+            <div class="bg-white/90 p-2 rounded-lg border border-sky-200">
+              <strong class="text-pink-600">Dec 3:</strong> Finished coding my portfolio website
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ===================== 2. CENTER MAIN VIEWPORT ===================== -->
+      <main class="lg:col-span-6 space-y-4">
+
+        <!-- TAB 1: HOME / OVERVIEW -->
+        <section id="tab-overview" class="tab-panel space-y-4 hidden">
+          <div class="aero-window overflow-hidden">
+            <div class="y2k-titlebar-pink px-4 py-2 flex items-center justify-between">
+              <span class="font-pixel text-xs sm:text-sm text-white">WELCOME TO MY CO-OP CAPSTONE</span>
+              <span class="font-mono-cyber text-[11px] text-white/90">README.TXT</span>
+            </div>
+            <div class="p-4 sm:p-5 space-y-4">
+              <div class="flex flex-col sm:flex-row gap-4 items-center bg-white/80 p-3.5 rounded-2xl border border-pink-200 shadow-sm">
+                <div class="flex-1 space-y-2">
+                  <h2 class="font-pixel text-sm sm:text-base text-pink-600">Where am I & What is this space?</h2>
+                  <p class="text-sm text-slate-600 leading-relaxed">
+                    Welcome to my digital Co-op Capstone portfolio! Over the course of this semester, I stepped outside the classroom and gained hands-on workplace experience at <strong class="text-sky-600">Ontario Tech</strong>. This interactive site showcases the employability skills I gained, my daily responsibilities, and my personal growth.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Skills Unlocked Progress Checklist -->
+              <div class="bg-white/90 rounded-2xl p-4 border border-sky-200 space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2 lace-border pb-2">
+                  <h3 class="font-pixel text-xs sm:text-sm text-sky-700 flex items-center gap-1.5">
+                    SKILLS UNLOCKED THIS SEMESTER
+                  </h3>
+                  <span id="skills-xp-badge" class="font-pixel text-[11px] bg-pink-100 text-pink-600 px-2.5 py-0.5 rounded-full border border-pink-300">5/5 MASTERED (100% XP)</span>
+                </div>
+                <div id="skills-checklist" class="space-y-2">
+                  <div class="rounded-xl border border-pink-300 bg-gradient-to-r from-pink-50/80 to-sky-50/80 p-3 text-xs text-slate-600">
+                    <strong class="text-pink-600">Workplace Communication:</strong> Learned to ask clarifying questions early, give concise status updates, and communicate clearly with coworkers and clients.
+                  </div>
+                  <div class="rounded-xl border border-pink-300 bg-gradient-to-r from-pink-50/80 to-sky-50/80 p-3 text-xs text-slate-600">
+                    <strong class="text-pink-600">Time Management & Initiative:</strong> Mastered juggling shifting workplace priorities, meeting deadlines, and taking initiative independently.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: PLACEMENT & ROLE -->
+        <section id="tab-placement" class="tab-panel space-y-4 hidden">
+          <div class="aero-window overflow-hidden">
+            <div class="y2k-titlebar-cyber px-4 py-2 flex items-center justify-between">
+              <span class="font-pixel text-xs sm:text-sm text-sky-800">PLACEMENT & DAILY ROLE</span>
+              <span class="font-mono-cyber text-[11px] text-sky-600">PROFILE.SYS</span>
+            </div>
+            <div class="p-4 sm:p-5 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white/90 p-3 rounded-xl border border-pink-200">
+                  <div class="font-pixel text-[10px] text-pink-500 mb-1">COMPANY</div>
+                  <div class="font-bold text-sm text-slate-800">Ontario Tech Engineering Outreach</div>
+                </div>
+                <div class="bg-white/90 p-3 rounded-xl border border-sky-200">
+                  <div class="font-pixel text-[10px] text-sky-600 mb-1">MY CO-OP JOB TITLE</div>
+                  <div class="font-bold text-sm text-slate-800">Engineering Outreach Assistant</div>
+                </div>
+              </div>
+
+              <!-- Day in the Life Updated -->
+              <div class="bg-gradient-to-r from-sky-50 to-pink-50 p-4 rounded-2xl border border-sky-200 space-y-3">
+                <h3 class="font-pixel text-xs text-sky-700">A DAY IN THE LIFE</h3>
+                <div class="space-y-2">
+                  <div class="bg-white/95 p-3.5 rounded-xl border border-white shadow-sm">
+                    <div class="font-pixel text-xs text-pink-600 mb-1">8:20 AM - 9:35 AM / SCHOOL</div>
+                    <p class="text-sm text-slate-600">Go to physics class with Ms. Netti!</p>
+                  </div>
+                  <div class="bg-white/95 p-3.5 rounded-xl border border-white shadow-sm">
+                    <div class="font-pixel text-xs text-pink-600 mb-1">9:40 AM - 10:55 AM / SCHOOL</div>
+                    <p class="text-sm text-slate-600">Go to biology class with Ms. Kennedy!</p>
+                  </div>
+                  <div class="bg-white/95 p-3.5 rounded-xl border border-white shadow-sm">
+                    <div class="font-pixel text-xs text-pink-600 mb-1">1 PM - 4 PM / CO-OP</div>
+                    <p class="text-sm text-slate-600">Arrive at Ontario Tech Engineering Outreach and completed my tasks.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SKILLS & TAKEAWAYS -->
+        <section id="tab-skills" class="tab-panel space-y-4 hidden">
+          <div class="aero-window overflow-hidden">
+            <div class="y2k-titlebar-pink px-4 py-2 flex items-center justify-between">
+              <span class="font-pixel text-xs sm:text-sm text-white">SKILLS & SEMESTER GROWTH</span>
+              <span class="font-mono-cyber text-[11px] text-white/90">LEVEL_UP.EXE</span>
+            </div>
+            <div class="p-4 sm:p-5 space-y-4">
+              <div class="bg-sky-50/90 border border-sky-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                <p class="text-xs sm:text-sm text-slate-700">
+                  <strong>Growth Highlights:</strong> Showcasing my <span class="text-pink-600 font-bold">After Co-op transformation</span> and acquired workplace skills!
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="bg-gradient-to-br from-pink-100 to-sky-100 border-2 border-pink-400 p-4 rounded-xl flex flex-col justify-between shadow-md">
+                  <div>
+                    <span class="font-pixel text-[10px] bg-pink-500 text-white px-2 py-0.5 rounded-full">AFTER CO-OP</span>
+                    <h4 class="font-pixel text-xs text-pink-700 mt-2">Confident Communicator</h4>
+                    <p class="text-xs text-slate-700 mt-1.5">Learned to ask clarifying questions early, give concise status updates, and communicate clearly with coworkers and clients.</p>
+                  </div>
+                </div>
+                <div class="bg-gradient-to-br from-sky-100 to-pink-100 border-2 border-sky-400 p-4 rounded-xl flex flex-col justify-between shadow-md">
+                  <div>
+                    <span class="font-pixel text-[10px] bg-sky-500 text-white px-2 py-0.5 rounded-full">AFTER CO-OP</span>
+                    <h4 class="font-pixel text-xs text-sky-700 mt-2">Self-Directed Prioritizer</h4>
+                    <p class="text-xs text-slate-700 mt-1.5">Mastered juggling multiple shifting workplace priorities, meeting real deadlines, and taking initiative without waiting to be asked.</p>
+                  </div>
+                </div>
+                <div class="bg-gradient-to-br from-pink-100 to-sky-100 border-2 border-pink-400 p-4 rounded-xl flex flex-col justify-between shadow-md">
+                  <div>
+                    <span class="font-pixel text-[10px] bg-pink-500 text-white px-2 py-0.5 rounded-full">AFTER CO-OP</span>
+                    <h4 class="font-pixel text-xs text-pink-700 mt-2">Hands-On Practitioner</h4>
+                    <p class="text-xs text-slate-700 mt-1.5">Gained practical fluency in workplace software, equipment safety standards, and troubleshooting real bottlenecks.</p>
+                  </div>
+                </div>
+                <div class="bg-gradient-to-br from-sky-100 to-pink-100 border-2 border-sky-400 p-4 rounded-xl flex flex-col justify-between shadow-md">
+                  <div>
+                    <span class="font-pixel text-[10px] bg-sky-500 text-white px-2 py-0.5 rounded-full">AFTER CO-OP</span>
+                    <h4 class="font-pixel text-xs text-sky-700 mt-2">Future-Ready Vision</h4>
+                    <p class="text-xs text-slate-700 mt-1.5">Built a professional network, earned a supervisor reference, and identified clear post-secondary & career goals.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: WORK LOG & PROJECTS (Read-Only / Locked in Code) -->
+        <section id="tab-worklog" class="tab-panel space-y-4">
+          <div class="aero-window overflow-hidden">
+            <div class="y2k-titlebar-cyber px-4 py-2 flex items-center justify-between flex-wrap gap-2">
+              <span class="font-pixel text-xs sm:text-sm text-sky-800">SEMESTER WORK LOG & PROJECTS</span>
+              <span class="font-mono-cyber text-[10px] text-sky-600">READ-ONLY</span>
+            </div>
+            <div class="p-4 sm:p-5 space-y-4">
+              <!-- Work Log Cards Container (Rendered from locked WORK_LOGS array) -->
+              <div id="worklog-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ===================== 3. RIGHT SIDEBAR ===================== -->
+      <aside class="lg:col-span-3 space-y-4">
+        <!-- UPDATE LOG & GUESTBOOK (Visitors can post here) -->
+        <div class="aero-window overflow-hidden">
+          <div class="y2k-titlebar-cyber px-3 py-1.5 flex items-center justify-between">
+            <span class="font-pixel text-xs text-sky-800">UPDATE LOG & CHAT</span>
+            <span class="font-vt text-base text-pink-500 font-bold">LIVE</span>
+          </div>
+          <div class="p-3 space-y-2.5">
+            <div id="guestbook-feed" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
+            <form onsubmit="postGuestbookNote(event)" class="bg-sky-50/90 p-2 rounded-xl border border-sky-200 space-y-1.5">
+              <input type="text" id="gb-author" placeholder="Your name / Teacher..." maxlength="24" class="w-full bg-white text-xs px-2 py-1 rounded-md border border-sky-200 font-mono-cyber" required>
+              <div class="flex gap-1.5">
+                <input type="text" id="gb-message" placeholder="Leave a note..." maxlength="110" class="flex-1 bg-white text-xs px-2 py-1 rounded-md border border-sky-200" required>
+                <button type="submit" class="aero-btn-active font-pixel text-[10px] px-2.5 py-1 rounded-md cursor-pointer">SEND</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- FEATURED ARTIFACTS -->
+        <div class="aero-window overflow-hidden">
+          <div class="y2k-titlebar-pink px-3 py-1.5 flex items-center justify-between">
+            <span class="font-pixel text-xs text-white">FEATURED ARTIFACTS</span>
+          </div>
+          <div class="p-3 text-center space-y-2.5">
+            <div id="artifact-display" class="bg-gradient-to-br from-sky-100 via-white to-pink-100 rounded-xl p-3 border border-pink-200 shadow-inner min-h-[125px] flex flex-col items-center justify-center">
+              <div class="font-pixel text-[11px] text-pink-600 mb-1">Coding Workshop Guide</div>
+              <p class="text-[11px] text-slate-600 leading-tight">Planned and instructed a coding workshop for grades 7 to 8.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Footer Bar -->
+    <footer class="bg-white/80 border-t border-pink-200 px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono-cyber text-slate-500">
+      <div>The Future is Coded, and Experience is Earned // Co-op Capstone 2026</div>
+    </footer>
+  </div>
+
+  <script>
+    // LIVE CLOCK & WINDOW CONTROLS
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const el = document.getElementById('live-clock');
+      if (el) el.textContent = timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    let isMinimized = false;
+    function toggleMinimizeBody() {
+      isMinimized = !isMinimized;
+      const cols = document.getElementById('workspace-columns');
+      const banner = document.getElementById('browser-banner');
+      if (isMinimized) {
+        cols.classList.add('hidden');
+        banner.classList.add('hidden');
+      } else {
+        cols.classList.remove('hidden');
+        banner.classList.remove('hidden');
+      }
+    }
+
+    let isMaximized = false;
+    function toggleMaximizeWidth() {
+      isMaximized = !isMaximized;
+      const shell = document.getElementById('main-browser-shell');
+      if (isMaximized) {
+        shell.classList.remove('max-w-7xl');
+        shell.classList.add('max-w-full');
+      } else {
+        shell.classList.add('max-w-7xl');
+        shell.classList.remove('max-w-full');
+      }
+    }
+
+    function closeWindowPrompt() {
+      document.getElementById('reboot-screen').classList.remove('hidden');
+    }
+
+    function rebootSystem() {
+      document.getElementById('reboot-screen').classList.add('hidden');
+    }
+
+    // NAVIGATION TABS
+    function switchTab(tabKey) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabKey);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('aero-btn-active');
+      });
+      const activeBtn = document.getElementById('nav-' + tabKey);
+      if (activeBtn) {
+        activeBtn.classList.add('aero-btn-active');
+      }
+    }
+
+    let isCyberGrid = true;
+    function toggleBackgroundMode() {
+      isCyberGrid = !isCyberGrid;
+      const body = document.body;
+      const btn = document.getElementById('bg-toggle-btn');
+      if (isCyberGrid) {
+        body.classList.remove('bg-pink-stripes');
+        body.classList.add('bg-cyber-grid');
+        btn.textContent = 'BG: MOVING CYBER GRID';
+      } else {
+        body.classList.remove('bg-cyber-grid');
+        body.classList.add('bg-pink-stripes');
+        btn.textContent = 'BG: STATIC PINK STRIPES';
+      }
+    }
+
+    // MOOD CYCLER
+    const moods = [
+      { label: 'productive++', status: 'Wrapping up my semester deliverables and polishing my capstone presentation!' },
+      { label: 'caffeinated', status: 'Morning shift energy! Organizing daily checklists and helping the team stay ahead.' },
+      { label: 'learning mode', status: 'Shadowing my supervisor and mastering new industry workflows step-by-step.' }
+    ];
+    let currentMoodIdx = 0;
+    function cycleMood() {
+      currentMoodIdx = (currentMoodIdx + 1) % moods.length;
+      document.getElementById('mood-pill').textContent = moods[currentMoodIdx].label;
+      document.getElementById('mood-status-text').textContent = moods[currentMoodIdx].status;
+    }
+
+    // WORK LOG & PROJECTS (Locked in code — visitors cannot add or delete entries)
+    // Edit this array directly in your HTML whenever you want to update your portfolio!
+    const WORK_LOGS = [
+      {
+        title: 'Coding Workshop',
+        category: 'Teamwork',
+        date: 'Fall/Winter 2026',
+        desc: 'I created and instructed a coding workshop for girls in grades 7 to 8! The workshop was divided into three hour and a half sessions. Through creating and teaching the Girls Coding Club, I developed leadership, communication, organization, and problem-solving skills. I learned how to break down complex coding concepts, such as Python, HTML, and CSS, into simple, engaging lessons for younger students. I also strengthened my patience and adaptability by helping students learn at different paces. Most importantly, I learned how rewarding it is to share my knowledge, encourage creativity, and help young girls gain confidence in their coding abilities. Teaching this workshop strengthened my confidence as a leader and my passion for making technology more accessible to girls.'
+      },
+      {
+        title: 'Mini Game',
+        category: 'Technical',
+        date: 'Fall/Winter 2026',
+        desc: 'For my coding workshop I coded a simple mini game on Trinket. Through this project, I learned how to use JavaScript to dynamically manipulate the Document Object Model (DOM) by creating new bug elements, positioning them randomly within a container, and removing them when clicked. Working with timing functions like setInterval and clearInterval helped me understand how to manage game states, control a countdown timer, and regulate how fast new bugs appear on the screen. Overall, building this game reinforced how event listeners and basic logic work together to create a responsive and engaging user experience.'
+      }
+    ];
+
+    function renderWorkLogs() {
+      const list = document.getElementById('worklog-list');
+      if (!list) return;
+      list.innerHTML = WORK_LOGS.map(log => `
+        <div class="bg-white/95 rounded-2xl p-3.5 border border-sky-200 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-1.5">
+            <div>
+              <span class="font-pixel text-[10px] px-2 py-0.5 rounded-full border bg-sky-100 text-sky-700 border-sky-300">${escapeHTML(log.category.toUpperCase())}</span>
+              <span class="font-mono-cyber text-[11px] text-slate-400 ml-2">${escapeHTML(log.date)}</span>
+              <h4 class="font-bold text-sm sm:text-base text-slate-800 mt-1">${escapeHTML(log.title)}</h4>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHTML(log.desc)}</p>
+        </div>
+      `).join('');
+    }
+
+    // GUESTBOOK (Visitors can add notes here)
+    let guestbookEntries = JSON.parse(localStorage.getItem('coopCapstoneGuestbook')) || [
+      { author: 'Alyssa', date: 'Dec 04', text: 'Welcome to my Co-op Capstone OS! Leave a note below' }
+    ];
+
+    function renderGuestbook() {
+      const feed = document.getElementById('guestbook-feed');
+      if (!feed) return;
+      feed.innerHTML = guestbookEntries.map(entry => `
+        <div class="bg-white/90 rounded-xl p-2 border border-sky-200 shadow-xs text-xs">
+          <div class="flex items-center justify-between text-[10px] font-mono-cyber mb-0.5">
+            <span class="font-bold text-pink-600">${escapeHTML(entry.author)}</span>
+            <span class="text-slate-400">${escapeHTML(entry.date)}</span>
+          </div>
+          <p class="text-slate-700 leading-snug">${escapeHTML(entry.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function postGuestbookNote(e) {
+      e.preventDefault();
+      const authorEl = document.getElementById('gb-author');
+      const msgEl = document.getElementById('gb-message');
+      const author = authorEl.value.trim();
+      const text = msgEl.value.trim();
+      if (!author || !text) return;
+      const today = new Date().toLocaleDateString([], { month: 'short', day: '2-digit' });
+      guestbookEntries.unshift({ author, date: today, text });
+      localStorage.setItem('coopCapstoneGuestbook', JSON.stringify(guestbookEntries));
+      renderGuestbook();
+      msgEl.value = '';
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>'"]/g, match => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[match]));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWorkLogs();
+      renderGuestbook();
+    });
+  </script>
+</body>
+</html>
